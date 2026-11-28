@@ -97,6 +97,17 @@ export function findProfile(settings: LaunchSettings, configName: string): Resol
 	return undefined;
 }
 
+/**
+ * Returns every profile defined in the launch settings, in file order.
+ */
+export function findProfiles(settings: LaunchSettings): ResolvedProfile[] {
+	const profiles = settings.profiles;
+	if (!profiles) {
+		return [];
+	}
+	return Object.entries(profiles).map(([name, profile]) => ({ name, profile }));
+}
+
 const KNOWN_ENVIRONMENTS = new Set(['development', 'staging', 'production']);
 
 /**
