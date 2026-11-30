@@ -17,6 +17,7 @@ import {
   type Component,
 } from "solid-js"
 import { IconButton } from "@kilocode/kilo-ui/icon-button"
+import { DropdownMenu } from "@kilocode/kilo-ui/dropdown-menu"
 import { Tooltip } from "@kilocode/kilo-ui/tooltip"
 import { FileIcon } from "@kilocode/kilo-ui/file-icon"
 import { Icon } from "@kilocode/kilo-ui/icon"
@@ -40,6 +41,7 @@ import { mcpAuthIssues } from "./session-issues"
 import { SessionIssues } from "./SessionIssues"
 import { useLanguage } from "../../context/language"
 import { useVSCode } from "../../context/vscode"
+import { useMobileServer } from "../../context/mobile-server"
 import { useConfig } from "../../context/config"
 import { recommend, type ManagerContext } from "../../utils/shortcut-hint"
 import { PromptHint } from "./PromptHint"
@@ -275,6 +277,7 @@ export const PromptInput: Component<PromptInputProps> = (props) => {
   const provider = useProvider()
   const language = useLanguage()
   const vscode = useVSCode()
+  const mobile = useMobileServer()
   const projectMemory = useMemory()
   const sid = () => session.currentSessionID() ?? props.pendingSessionID ?? session.draftSessionID() ?? undefined
   const ctx = () => {
@@ -2386,6 +2389,50 @@ export const PromptInput: Component<PromptInputProps> = (props) => {
         <div class="prompt-input-hint-actions">
           <div class="prompt-action" data-folded={hidden().length === 0 ? "" : undefined}>
             <PromptOverflow items={hidden()} />
+          </div>
+          <div class="prompt-action">
+            <DropdownMenu gutter={4} placement="top-end">
+              <Tooltip value={language.t("mobileServer.tooltip")} placement="top" openDelay={0}>
+                <DropdownMenu.Trigger
+                  as={IconButton}
+                  icon="server"
+                  variant="ghost"
+                  size="small"
+                  aria-label={mobile.running() ? language.t("mobileServer.stop") : language.t("mobileServer.start")}
+                  data-active={mobile.running() ? "" : undefined}
+                />
+              </Tooltip>
+              <DropdownMenu.Portal>
+                <DropdownMenu.Content class="prompt-more-menu">
+                  <DropdownMenu.Item onSelect={() => mobile.toggle()}>
+                    <Icon name={mobile.running() ? "stop" : "play"} size="small" />
+                    <DropdownMenu.ItemLabel>
+                      {mobile.running() ? language.t("mobileServer.stop") : language.t("mobileServer.start")}
+                    </DropdownMenu.ItemLabel>
+                  </DropdownMenu.Item>
+                  <Show when={mobile.urls().length > 0}>
+                    <DropdownMenu.Separator />
+                    <DropdownMenu.Item
+                      onSelect={() => {
+                        navigator.clipboard.writeText(mobile.urls()[0])
+                        showToast({ variant: "success", title: language.t("mobileServer.copyUrl") })
+                      }}
+                    >
+                      <Icon name="copy" size="small" />
+                      <DropdownMenu.ItemLabel>{language.t("mobileServer.copyUrl")}</DropdownMenu.ItemLabel>
+                    </DropdownMenu.Item>
+                    <DropdownMenu.Item
+                      onSelect={() => {
+                        window.open(mobile.urls()[0], "_blank")
+                      }}
+                    >
+                      <Icon name="square-arrow-top-right" size="small" />
+                      <DropdownMenu.ItemLabel>{language.t("mobileServer.openUrl")}</DropdownMenu.ItemLabel>
+                    </DropdownMenu.Item>
+                  </Show>
+                </DropdownMenu.Content>
+              </DropdownMenu.Portal>
+            </DropdownMenu>
           </div>
           <Show when={showIndexing()}>
             <div class="prompt-action" data-folded={folded("indexing") ? "" : undefined}>

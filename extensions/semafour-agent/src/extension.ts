@@ -1,6 +1,7 @@
 import * as vscode from "vscode"
 import { basename } from "node:path"
 import { realpathSync } from "node:fs"
+import { mobileBridge } from "./mobile-server"
 import { KiloProvider } from "./KiloProvider"
 import { AgentManagerProvider } from "./agent-manager/AgentManagerProvider"
 import { VscodeHost } from "./agent-manager/vscode-host"
@@ -195,6 +196,7 @@ export async function activate(context: vscode.ExtensionContext) {
       chat = provider
     },
     onHidden: () => focus.lost("sidebar"),
+    mobileDirectorySource: true,
   })
   provider.setRemoteService(remoteService)
   provider.setActiveEditorTracker(activeEditor)
@@ -950,6 +952,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
 export async function deactivate() {
   shuttingDown = true
+  mobileBridge.stop()
   const results = await Promise.allSettled([caffeination?.dispose(), agentManager?.shutdown()])
   for (const result of results) {
     if (result.status === "rejected") console.warn("[Semafour New] Extension shutdown failed:", result.reason)

@@ -64,4 +64,5 @@ export type KiloProviderOptions = {
   agentManagerSettings?: AgentManagerSettingsHandler
   /** Dedicated Settings entry and its current route, including webview reloads. */
   settingsPanel?: () => { tab?: string; projectId?: string }
+  mobileDirectorySource?: boolean
 }
