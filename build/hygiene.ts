@@ -92,7 +92,11 @@ export function hygiene(some: NodeJS.ReadWriteStream | string[] | undefined, run
 	const productJson = es.through(function (file: VinylFile) {
 		const product = JSON.parse(file.contents!.toString('utf8'));
 
-		if (product.extensionsGallery) {
+		const gallery = product.extensionsGallery;
+		const galleryServiceUrl = typeof gallery?.serviceUrl === 'string' ? gallery.serviceUrl : '';
+		const galleryItemUrl = typeof gallery?.itemUrl === 'string' ? gallery.itemUrl : '';
+		const isOpenVsxGallery = galleryServiceUrl.startsWith('https://open-vsx.org/') && galleryItemUrl.startsWith('https://open-vsx.org/');
+		if (gallery && !isOpenVsxGallery) {
 			console.error(`product.json: Contains 'extensionsGallery'`);
 			errorCount++;
 		}

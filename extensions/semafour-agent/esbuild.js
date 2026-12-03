@@ -516,7 +516,13 @@ function notices() {
  * reaches the network (the webview CSP blocks it anyway).
  */
 function wasm() {
-  const root = path.dirname(require.resolve("@lottiefiles/dotlottie-web"))
+  let root
+  try {
+    root = path.dirname(require.resolve("@lottiefiles/dotlottie-web"))
+  } catch (error) {
+    if (error && error.code === "MODULE_NOT_FOUND") return
+    throw error
+  }
   fs.mkdirSync(path.join(__dirname, "dist"), { recursive: true })
   fs.copyFileSync(
     path.join(root, "dotlottie-player.wasm"),

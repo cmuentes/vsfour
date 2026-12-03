@@ -182,6 +182,17 @@
     "controlUrl": "https://open-vsx.org/vscode/gallery/control",
     "recommendationsUrl": "https://open-vsx.org/vscode/gallery/recommendations"
   },
+  "extensionRecommendations": {
+    "muhammad-sammy.csharp": {
+      "onFileOpen": [
+        {
+          "pathGlob": "**/*.{cs,csproj,sln}",
+          "important": true,
+          "whenNotInstalled": ["muhammad-sammy.csharp"]
+        }
+      ]
+    }
+  },
   "configurationDefaults": {
     "chat.disableAIFeatures": true,
     "chat.commandCenter.enabled": false,

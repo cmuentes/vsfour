@@ -5,7 +5,7 @@ import * as vscode from 'vscode';
 import { applyProfileToConfig, findProfile, findProfiles, parseLaunchSettings } from './launchSettings';
 import { findRunnableProjects, resolveAssemblyPath } from './projectDiscovery';
 
-const DEBUGGER_TYPE = 'coreclr';
+const DEBUGGER_TYPE = 'semafour-coreclr';
 const LAST_PROJECT_KEY = 'lastSelectedDotnetProject';
 
 interface ProjectQuickPickItem extends vscode.QuickPickItem {

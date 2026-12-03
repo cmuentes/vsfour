@@ -21,19 +21,19 @@
     "coreclr"
   ],
   "activationEvents": [
-    "onDebugResolve:coreclr",
+    "onDebugResolve:semafour-coreclr",
     "onDebugDynamicConfigurations"
   ],
   "main": "./out/extension.js",
   "contributes": {
     "debuggers": [
       {
-        "type": "coreclr",
+        "type": "semafour-coreclr",
         "label": ".NET Core (Semafour)"
       }
     ],
     "configurationAttributes": {
-      "coreclr": {
+      "semafour-coreclr": {
         "launch": {
           "properties": {
             "program": {
