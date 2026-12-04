@@ -22,6 +22,7 @@
   ],
   "activationEvents": [
     "onDebugResolve:semafour-coreclr",
+    "onDebugResolve:coreclr",
     "onDebugDynamicConfigurations"
   ],
   "main": "./out/extension.js",

@@ -2,6 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
 
+import { CoreclrRedirectProvider } from './coreclrRedirect';
 import { applyProfileToConfig, findProfile, findProfiles, parseLaunchSettings } from './launchSettings';
 import { findRunnableProjects, resolveAssemblyPath } from './projectDiscovery';
 
@@ -27,6 +28,12 @@ export function activate(context: vscode.ExtensionContext): void {
 			DEBUGGER_TYPE,
 			new NetCoreDebugConfigurationProvider(context, output),
 			vscode.DebugConfigurationProviderTriggerKind.Dynamic
+		)
+	);
+	context.subscriptions.push(
+		vscode.debug.registerDebugConfigurationProvider(
+			'coreclr',
+			new CoreclrRedirectProvider()
 		)
 	);
 }
